@@ -12,3 +12,4 @@ scrap_engine.py
 .vscode
 .vim
 *.spec
+.coverage
