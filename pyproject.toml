@@ -24,6 +24,27 @@ pokete-util = "pokete.util.__main__:main"
 [tool.setuptools.package-data]
 "*" = ["*.mp3", "*.so", "*.dll"]
 
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0", "pytest-cov>=4.0.0"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "--cov=pokete.classes.fight.items.healing_potions --cov-fail-under=70 --cov-report=term-missing"
+
+[tool.coverage.run]
+source = ["src/pokete/classes/fight/items"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 70
+show_missing = true
+exclude_lines = [
+    "pragma: no cover",
+    "if __name__ == .__main__.:",
+    "raise NotImplementedError",
+]
+
 [project.urls]
 Homepage = "https://github.com/lxgr-linux/pokete"
 Issues = "https://github.com/lxgr-linux/pokete/issue"
