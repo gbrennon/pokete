@@ -145,6 +145,84 @@ For an example mod see [example.py](mods/example.py).
 - [x] Effects
 - [x] Colour codes for types
 
+## Testing
+
+### Installing Test Dependencies
+
+To run the tests, first install the development dependencies:
+
+```shell
+pip install -e ".[dev]"
+```
+
+This installs `pytest` and `pytest-cov` required for running the test suite.
+
+### Running Tests
+
+Run all tests with coverage reporting:
+
+```shell
+PYTHONPATH=src pytest tests/ -v
+```
+
+This will:
+- Execute all tests in the `tests/` directory
+- Display verbose output showing each test
+- Generate a coverage report for the tested modules
+- Fail if coverage drops below 70%
+
+### Running Specific Tests
+
+To run tests for a specific module:
+
+```shell
+PYTHONPATH=src pytest tests/pokete/classes/fight/items/test_healing_potions.py -v
+```
+
+To run a specific test class:
+
+```shell
+PYTHONPATH=src pytest tests/pokete/classes/fight/items/test_healing_potions.py::TestHealingPotion -v
+```
+
+To run a specific test method:
+
+```shell
+PYTHONPATH=src pytest tests/pokete/classes/fight/items/test_healing_potions.py::TestHealingPotion::test_use_when_pokete_hp_is_50_and_full_hp_is_100_then_hp_becomes_55 -v
+```
+
+### Running Tests Without Coverage
+
+To run tests without coverage checking:
+
+```shell
+PYTHONPATH=src pytest tests/ -v --no-cov
+```
+
+### Test Naming Convention
+
+Tests follow the naming pattern: `test_<method>_when_<scenario>_then_<result>`
+
+Examples:
+- `test___init___when_hp_is_10_then_hp_attribute_equals_10`
+- `test_use_when_pokete_hp_is_50_and_full_hp_is_100_then_hp_becomes_55`
+- `test_use_when_healing_would_exceed_full_hp_then_hp_capped_at_100`
+
+### Test Structure
+
+Tests are organized to mirror the source code structure:
+
+```
+tests/
+├── conftest.py                           # Shared fixtures and test configuration
+├── __init__.py
+└── pokete/
+    └── classes/
+        └── fight/
+            └── items/
+                └── test_healing_potions.py
+```
+
 ## Dependencies
 
 Pokete depends on python3 and the `scrap_engine` module.
