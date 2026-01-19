@@ -6,7 +6,7 @@ from pokete.classes.attack import Attack
 from pokete.release import SPEED_OF_TIME
 from .providers import Provider
 from .fightmap import FightMap
-from ..attack_actions import AttackActions
+from ..attack_actions import AttackActionRegistry
 from ..effects import effects
 from ..poke import Poke
 
@@ -72,8 +72,8 @@ class AttackProcess:
             for i in attack.move:
                 getattr(attacker.moves, i)()
             if attack.action is not None and random_factor != 0:
-                getattr(AttackActions, attack.action)(attacker, defender,
-                                                      providers)
+                AttackActionRegistry.execute(attack.action, attacker, defender,
+                                             providers)
             attack.set_ap(attack.ap - 1)
             self.fightmap.show_effectivity(eff, n_hp, random_factor, attacker,
                                            attack)
