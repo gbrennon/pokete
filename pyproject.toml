@@ -28,3 +28,28 @@ pokete-util = "pokete.util.__main__:main"
 Homepage = "https://github.com/lxgr-linux/pokete"
 Issues = "https://github.com/lxgr-linux/pokete/issue"
 Repository = "https://github.com/lxgr-linux/pokete.git"
+
+[tool.pytest.ini_options]
+testpaths = ["src/tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+
+[tool.coverage.run]
+source = ["src/pokete/classes/interactions"]
+omit = [
+    "*/multi_text_choose_box.py",
+    "*/interactor_interface.py",
+]
+
+[tool.coverage.report]
+fail_under = 90
+show_missing = true
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "raise NotImplementedError",
+    "if TYPE_CHECKING:",
+    "@abstractmethod",
+    "\\.\\.\\.",
+]

@@ -145,6 +145,72 @@ For an example mod see [example.py](mods/example.py).
 - [x] Effects
 - [x] Colour codes for types
 
+## Development
+
+### Running Tests
+
+The project uses pytest for testing. To run tests:
+
+```shell
+# Run all tests
+python -m pytest src/tests/
+
+# Run tests for the interactions package with coverage
+python -m pytest src/tests/pokete/classes/interactions/ --cov=src/pokete/classes/interactions --cov-report=term-missing
+
+# Run tests with coverage threshold (90% required)
+python -m pytest src/tests/pokete/classes/interactions/ --cov=src/pokete/classes/interactions --cov-fail-under=90
+```
+
+### Test Dependencies
+
+Install test dependencies:
+
+```shell
+pip install pytest pytest-cov
+```
+
+### Code Quality
+
+The interactions package follows modern Python best practices:
+- Protocol-based typing using `typing.Protocol` (duck typing)
+- Immutable configuration objects using frozen dataclasses
+- Tell, Don't Ask principle (behavior methods instead of getters/setters)
+- Single Responsibility Principle
+- Dependency Injection for testability
+
+## Recent Changes (Refactoring PR)
+
+This PR includes a significant refactoring of the `src/pokete/classes/interactions/` package:
+
+### Changes Made
+
+1. **Separated monolithic Interactor class** into focused components:
+   - `TextDisplay` - handles text display on the map
+   - `WalkChecker` - validates walk paths
+   - `Walker` - handles NPC movement
+   - `Exclamation` - shows exclamation marks
+
+2. **Removed property setters** (code smell) and replaced with behavior methods:
+   - Methods now accept immutable configuration objects
+   - Follows the Tell, Don't Ask principle
+
+3. **Pythonic Protocol-based typing**:
+   - Replaced `Interface` suffix (Java-style) with `Can*` prefix protocols
+   - `CanDisplayText`, `CanCheckWalk`, `CanWalk`, `CanShowExclamation`
+   - Uses `typing.Protocol` for structural subtyping (duck typing)
+
+4. **Comprehensive test coverage**:
+   - 63 unit tests with 95%+ coverage
+   - Minimum 90% coverage requirement enforced
+
+### Documentation
+
+- `docs/01_PROJECT_STRUCTURE_AND_APPROACHES.md` - Project architecture overview
+- `docs/02_PRINCIPLES_AND_PATTERNS_MODEL_DID_USE.md` - Design patterns applied
+- `docs/03_PATTERNS_AND_PRINCIPLES_APPLIED_IN_THIS_TURN.md` - Turn 3 patterns
+- `src/pokete/classes/interactions/README.md` - Package documentation
+
 ## Dependencies
 
 Pokete depends on python3 and the `scrap_engine` module.
